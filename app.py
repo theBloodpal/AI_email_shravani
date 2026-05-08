@@ -2,6 +2,7 @@ import json
 import re
 import time
 import html
+import os
 from typing import Any
 
 import requests
@@ -150,6 +151,9 @@ if "insights_selected_uid" not in st.session_state:
 # API HELPERS
 # ════════════════════════════════════════════
 def api_base_url() -> str:
+    env_url = os.getenv("api_base_url") or os.getenv("API_BASE_URL")
+    if env_url:
+        return env_url.rstrip("/")
     return st.session_state.get("api_base_url", "http://127.0.0.1:8000")
 
 
