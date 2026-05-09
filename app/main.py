@@ -22,7 +22,7 @@ from app.excel_utils import (
 )
 from app.schemas import EmailActionRequest, EnhanceRequest, GenerateRequest, PreviewRequest, PromptQueryRequest, SendRequest
 from app.manual import ManualEmailSender
-from test import check_bounces
+from bounce_check import check_bounces
 
 from app.database import (
     init_db,
