@@ -152,12 +152,18 @@ if "insights_selected_uid" not in st.session_state:
 # ════════════════════════════════════════════
 def api_base_url() -> str:
     env_url = os.getenv("api_base_url") or os.getenv("API_BASE_URL")
-    if env_url:
-        env_url = env_url.rstrip("/")
-        if not env_url.startswith("http://") and not env_url.startswith("https://"):
-            env_url = f"https://{env_url}"
-        return env_url
-    return st.session_state.get("api_base_url", "http://127.0.0.1:8000")
+    if not env_url:
+        try:
+            env_url = st.secrets.get("api_base_url") or st.secrets.get("API_BASE_URL")
+        except Exception:
+            pass
+    if not env_url:
+        env_url = st.session_state.get("api_base_url", "http://127.0.0.1:8000")
+    
+    env_url = str(env_url).strip().strip("'").strip('"').rstrip("/")
+    if not env_url.startswith("http://") and not env_url.startswith("https://"):
+        env_url = f"https://{env_url}"
+    return env_url
 
 
 def get_json(endpoint: str) -> dict[str, Any] | None:
